@@ -27,10 +27,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(gh release view --repo ltoinel/Carbure --json tagName --jq .tagName)
+          tag=$(gh release view --repo carbure-org/Carbure --json tagName --jq .tagName)
           # Only vX.Y.Z: the tag ends up in the manifest and in a branch name
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected tag: $tag"; exit 1; }
-          url="https://github.com/ltoinel/Carbure/archive/refs/tags/$tag.tar.gz"
+          url="https://github.com/carbure-org/Carbure/archive/refs/tags/$tag.tar.gz"
           sha256=$(curl -fsSL "$url" | sha256sum | cut -d' ' -f1)
           # Up to date when both the version and the archive match (a manifest prepared for
           # a release before its publication has the version but not its sha256 yet)
@@ -56,7 +56,7 @@ jobs:
           [ "$VERSION" = "$current" ] && revision=$(sed -n 's/^version = ".*~ynh\([0-9]*\)"$/\1/p' manifest.toml) || revision=1
           sed -i \
             -e "s|^version = \".*\"$|version = \"$VERSION~ynh$revision\"|" \
-            -e "s|^        url = \"https://github.com/ltoinel/Carbure/archive/refs/tags/.*\"$|        url = \"$URL\"|" \
+            -e "s|^        url = \"https://github.com/carbure-org/Carbure/archive/refs/tags/.*\"$|        url = \"$URL\"|" \
             -e "s|^        sha256 = \".*\"$|        sha256 = \"$SHA256\"|" \
             -e "/# FIXME: set the sha256 of the release/d" \
             manifest.toml
@@ -81,4 +81,4 @@ jobs:
           git commit -am "Upgrade to Carbure $VERSION"
           git push --force origin "$branch"
           gh pr create --base main --head "$branch" --title "Upgrade to Carbure $VERSION" \
-            --body "New release of Carbure: https://github.com/ltoinel/Carbure/releases/tag/v$VERSION. Read its notes (migrations, breaking changes) and test the upgrade before merging."
+            --body "New release of Carbure: https://github.com/carbure-org/Carbure/releases/tag/v$VERSION. Read its notes (migrations, breaking changes) and test the upgrade before merging."
