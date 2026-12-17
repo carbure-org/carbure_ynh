@@ -18,6 +18,12 @@ ynh_safe_rm "/etc/nginx/conf.d/$app-http.conf"
 ynh_systemctl --service=nginx --action=reload
 ynh_config_remove_phpfpm
 
+# The key of the bank credentials: kept with the data directory unless --purge, so that
+# a new install reading that directory still decrypts them
+if [ "${YNH_APP_PURGE:-0}" -eq 1 ]; then
+    ynh_safe_rm "/etc/$app"
+fi
+
 #=================================================
 # END OF SCRIPT
 #=================================================

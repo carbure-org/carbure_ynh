@@ -10,6 +10,38 @@ woob_version="3.7"
 # Python packages required by some bank modules, that woob does not install itself
 woob_packages="curl_cffi>=0.7 python-jose chompjs schwifty pycryptodomex"
 
+# Key that encrypts the bank credentials kept by woob (Carbure #532). It lives outside
+# the data directory: a copy of $data_dir (snapshot, stolen disk) holds no usable credential
+secret_key_file="/etc/$app/secret_key"
+
+# Write the key from the app setting secret_key, generated the first time (install, upgrade
+# from a package without it, restore of an older backup). A key left by an install removed
+# without --purge is reused: the credentials kept in its data directory stay readable.
+# The app user reads it (PHP-FPM and woob, through CARBURE_SECRET_KEY_FILE), never writes it.
+_secret_key_setup() {
+    local secret_key
+    secret_key=$(ynh_app_setting_get --key=secret_key)
+    if [ -z "$secret_key" ] && [ -s "$secret_key_file" ]; then
+        secret_key=$(cat "$secret_key_file")
+    fi
+    if [ -z "$secret_key" ]; then
+        secret_key=$(ynh_string_random --length=64)
+    fi
+    ynh_app_setting_set --key=secret_key --value="$secret_key"
+
+    mkdir -p "/etc/$app"
+    chown "root:$app" "/etc/$app"
+    chmod 750 "/etc/$app"
+    (umask 077; printf '%s\n' "$secret_key" > "$secret_key_file")
+    chown "root:$app" "$secret_key_file"
+    chmod 640 "$secret_key_file"
+
+    # woob decrypts a credential with tools/carbure-secret.php, run by the php command
+    if ! php -r 'exit(function_exists("sodium_crypto_secretbox") ? 0 : 1);' > /dev/null 2>&1; then
+        ynh_print_warn "The php command has no sodium extension: woob will not read the encrypted bank credentials"
+    fi
+}
+
 # Build the woob virtualenv, only when woob, its packages or Python changed (slow)
 _woob_install() {
     local wanted
@@ -33,10 +65,10 @@ _woob_install() {
 # official one if it matches the keyring it pins (tools/woob-trust.php). Never fatal.
 _woob_update() {
     if [ -z "$(ls -A "$data_dir/woob/.local/share/woob/keyrings" 2>/dev/null)" ]; then
-        ynh_exec_as_app "php$php_version" "$install_dir/tools/woob-trust.php" < /dev/null > /dev/null 2>&1 \
+        ynh_exec_as_app env CARBURE_SECRET_KEY_FILE="$secret_key_file" "php$php_version" "$install_dir/tools/woob-trust.php" < /dev/null > /dev/null 2>&1 \
             || ynh_print_warn "The woob repository is not trusted yet: confirm its fingerprint from the Accounts page of Carbure (update the bank modules)"
         return 0
     fi
-    ynh_exec_as_app env HOME="$data_dir/woob" "$install_dir/woob/bin/woob" config update < /dev/null \
+    ynh_exec_as_app env HOME="$data_dir/woob" CARBURE_SECRET_KEY_FILE="$secret_key_file" "$install_dir/woob/bin/woob" config update < /dev/null \
         || ynh_print_warn "The bank modules of woob could not be updated: update them from the Accounts page of Carbure"
 }
