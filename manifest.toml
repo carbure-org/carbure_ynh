@@ -17,7 +17,7 @@ website = "https://carbure.org"
 demo = "https://demo.carbure.org"
 admindoc = "https://carbure.org/installation/"
 userdoc = "https://carbure.org/"
-code = "https://github.com/ltoinel/Carbure"
+code = "https://github.com/carbure-org/Carbure"
 
 [integration]
 yunohost = ">= 12.1.17"
@@ -66,7 +66,7 @@ ram.runtime = "150M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/ltoinel/Carbure/archive/refs/tags/v1.13.0.tar.gz"
+        url = "https://github.com/carbure-org/Carbure/archive/refs/tags/v1.13.0.tar.gz"
         sha256 = "a536bb814412938aad7ff3c5f02f0848b39403df8763b755aaf3f7e4d9b992e6"
         autoupdate.strategy = "latest_github_release"
 

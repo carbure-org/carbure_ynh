@@ -17,6 +17,6 @@ When the synchronization fails, update the bank modules from the **Accounts** pa
 
 ### Upgrades
 
-An upgrade applies the migrations of the database (`tools/migrate.php`), updates the bank modules, and rebuilds woob when its version changes. YunoHost backs Carbure up before it. Read the [release notes](https://github.com/ltoinel/Carbure/releases) of Carbure before a major upgrade.
+An upgrade applies the migrations of the database (`tools/migrate.php`), updates the bank modules, and rebuilds woob when its version changes. YunoHost backs Carbure up before it. Read the [release notes](https://github.com/carbure-org/Carbure/releases) of Carbure before a major upgrade.
 
 More: [documentation of Carbure](https://carbure.org/).

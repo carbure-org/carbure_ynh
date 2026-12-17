@@ -16,7 +16,7 @@ Household budget: bank accounts synced automatically, categories, budgets and tr
 
 <div align="center">
 <a href="https://apps.yunohost.org/app/carbure"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_more_info_on_the_appstore.svg"/></a>
-<a href="https://github.com/ltoinel/carbure_ynh/issues"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_report_an_issue.svg"/></a>
+<a href="https://github.com/carbure-org/carbure_ynh/issues"><img height="100px" src="https://github.com/YunoHost/yunohost-artwork/raw/refs/heads/main/badges/neopossum-badges/badge_report_an_issue.svg"/></a>
 </div>
 
 
@@ -28,7 +28,7 @@ Household budget: bank accounts synced automatically, categories, budgets and tr
 
 [![Automatic tests level](https://apps.yunohost.org/badge/cilevel/carbure)](https://ci-apps.yunohost.org/ci/apps/carbure/)
 
-🛠️ Upstream Carbure repository: <https://github.com/ltoinel/Carbure>
+🛠️ Upstream Carbure repository: <https://github.com/carbure-org/Carbure>
 
 Pull request are welcome and should target the [`testing` branch](https://github.com/YunoHost-Apps/carbure_ynh/tree/testing).
 
