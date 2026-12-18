@@ -18,6 +18,8 @@ ynh_backup "$data_dir"
 ynh_backup "/etc/nginx/conf.d/$domain.d/$app.conf"
 ynh_backup "/etc/php/$php_version/fpm/pool.d/$app.conf"
 ynh_backup "/etc/cron.d/$app"
+# The key of the bank credentials is kept in the app settings (secret_key), saved with
+# them: restore writes /etc/$app/secret_key again
 
 ynh_print_info "Backing up the MySQL database..."
 

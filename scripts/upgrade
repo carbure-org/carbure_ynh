@@ -34,6 +34,9 @@ chmod -R u=rwX,go= "$data_dir"
 
 _woob_install
 
+# Before PHP-FPM, which reads it
+_secret_key_setup
+
 #=================================================
 # REAPPLY SYSTEM CONFIGURATION
 #=================================================
@@ -54,7 +57,7 @@ ynh_config_add --template="cron" --destination="/etc/cron.d/$app"
 #=================================================
 ynh_script_progression "Applying the migrations of the database..."
 
-ynh_exec_as_app "php$php_version" "$install_dir/tools/migrate.php"
+ynh_exec_as_app env CARBURE_SECRET_KEY_FILE="$secret_key_file" "php$php_version" "$install_dir/tools/migrate.php"
 
 _woob_update
 

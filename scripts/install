@@ -52,6 +52,9 @@ chmod -R u=rwX,go= "$data_dir"
 
 _woob_install
 
+# Before PHP-FPM, which reads it
+_secret_key_setup
+
 #=================================================
 # SYSTEM CONFIGURATION
 #=================================================
@@ -87,12 +90,13 @@ fi
 # Passwords are passed through the environment, not the command line
 export CARBURE_DB_PASSWORD="$db_pwd"
 export CARBURE_ADMIN_PASSWORD="$password"
-sudo --preserve-env=CARBURE_DB_PASSWORD,CARBURE_ADMIN_PASSWORD -u "$app" \
+export CARBURE_SECRET_KEY_FILE="$secret_key_file"
+sudo --preserve-env=CARBURE_DB_PASSWORD,CARBURE_ADMIN_PASSWORD,CARBURE_SECRET_KEY_FILE -u "$app" \
     "php$php_version" "$install_dir/tools/install.php" \
         --db-host=localhost --db-name="$db_name" --db-user="$db_user" \
         --admin="$admin" --email="$admin_mail" --language="$language" --starter \
         --woob-path="env HOME=$data_dir/woob $install_dir/woob/bin/woob" --public-url="https://$domain"
-unset CARBURE_DB_PASSWORD CARBURE_ADMIN_PASSWORD
+unset CARBURE_DB_PASSWORD CARBURE_ADMIN_PASSWORD CARBURE_SECRET_KEY_FILE
 
 chmod 600 "$data_dir/conf/prod.ini"
 
