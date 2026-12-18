@@ -36,8 +36,9 @@ _secret_key_setup() {
     chown "root:$app" "$secret_key_file"
     chmod 640 "$secret_key_file"
 
-    # woob decrypts a credential with tools/carbure-secret.php, run by the php command
-    if ! php -r 'exit(function_exists("sodium_crypto_secretbox") ? 0 : 1);' > /dev/null 2>&1; then
+    # woob decrypts a credential with tools/carbure-secret.php, whose shebang finds php
+    # without the PATH of the shell (PHP-FPM clears the environment): /bin or /usr/bin
+    if ! env -i /usr/bin/env php -r 'exit(function_exists("sodium_crypto_secretbox") ? 0 : 1);' > /dev/null 2>&1; then
         ynh_print_warn "The php command has no sodium extension: woob will not read the encrypted bank credentials"
     fi
 }
