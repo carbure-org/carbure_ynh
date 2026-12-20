@@ -78,7 +78,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -c "$branch"
-          git commit -am "Upgrade to Carbure $VERSION"
+          git commit -am "feat: upgrade to Carbure $VERSION"
           git push --force origin "$branch"
-          gh pr create --base main --head "$branch" --title "Upgrade to Carbure $VERSION" \
+          gh pr create --base main --head "$branch" --title "feat: upgrade to Carbure $VERSION" \
             --body "New release of Carbure: https://github.com/carbure-org/Carbure/releases/tag/v$VERSION. Read its notes (migrations, breaking changes) and test the upgrade before merging."
