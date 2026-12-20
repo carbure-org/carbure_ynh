@@ -62,6 +62,11 @@ bash -n scripts/_common.sh scripts/install scripts/upgrade scripts/remove script
 - Backups include the data directory and the database; `restore` brings back exactly
   what `backup` saved.
 - Carbure has its own accounts (also used by the mobile apps): no LDAP, no SSO.
+- **Tests**: the CI of every carbure-org repository runs only the lint and the unit tests
+  (and builds). End-to-end tests run only in
+  [Carbure-release](https://github.com/carbure-org/Carbure-release), on the complete
+  environment (`./run.sh`: every component together, before a release); a component keeps
+  its end-to-end tests in its repository, but no CI job of its own runs them.
 - `doc/` in English and French; code, comments, commits in English.
 
 ## Issues, branches, PRs and commits
