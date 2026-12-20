@@ -7,7 +7,7 @@ name = "Carbure"
 description.en = "Household budget: bank accounts synced automatically, categories, budgets and trends"
 description.fr = "Budget du foyer : comptes bancaires synchronisés, catégories, budgets et tendances"
 
-version = "1.13.0~ynh3"
+version = "1.14.0~ynh1"
 
 maintainers = ["ltoinel"]
 
@@ -66,8 +66,8 @@ ram.runtime = "150M"
     [resources.sources]
 
         [resources.sources.main]
-        url = "https://github.com/carbure-org/Carbure/archive/refs/tags/v1.13.0.tar.gz"
-        sha256 = "a536bb814412938aad7ff3c5f02f0848b39403df8763b755aaf3f7e4d9b992e6"
+        url = "https://github.com/carbure-org/Carbure/archive/refs/tags/v1.14.0.tar.gz"
+        sha256 = "adc90283042a5cc22bf976213b633ecf3d303690ded558026abbf82f5199139e"
         autoupdate.strategy = "latest_github_release"
 
     [resources.system_user]
