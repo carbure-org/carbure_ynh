@@ -70,7 +70,8 @@ bash -n scripts/_common.sh scripts/install scripts/upgrade scripts/remove script
 - Never push to `main`: branch from `origin/main` as `<type>/<issue>-<short-topic>`
   (the autoupdate workflow uses `ci-auto-update-v<version>`).
 - PRs are squash-merged and the **PR title becomes the commit of `main`**: it follows
-  [Conventional Commits](https://www.conventionalcommits.org/), `type(scope): description`
+  [Conventional Commits](https://www.conventionalcommits.org/), checked by CI:
+  `type(scope): description`
   — English, imperative, lowercase start, no final period (types `feat`, `fix`,
   `security`, `perf`, `refactor`, `docs`, `test`, `ci`, `chore`, `build`, `revert`;
   breaking change `type(scope)!: …`). An upgrade of Carbure is `feat: upgrade to Carbure
