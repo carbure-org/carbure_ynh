@@ -1,0 +1,19 @@
+# Conventional Commits titles (see AGENTS.md): "ci(deps): …", as in Carbure.
+# Cooldown: a new version is only proposed 7 days after its publication (time for a
+# compromised or broken release to be spotted and withdrawn); security updates are not
+# delayed. Each ecosystem groups its updates in one pull request.
+version: 2
+updates:
+  # GitHub Actions — also keeps SHA-pinned actions up to date
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
+      include: "scope"
